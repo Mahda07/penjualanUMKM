@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Abaya - Manajemen UMKM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #8e44ad;
+      --secondary: #9b59b6;
+      --accent: #e67e22;
+      --light: #f9f9f9;
+      --dark: #2c3e50;
+      --success: #27ae60;
+      --danger: #e74c3c;
+      --warning: #f39c12;
+      --info: #3498db;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background-color: #f5f7fa;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* Animated Background */
+    .background-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .floating-abaya {
+      position: absolute;
+      opacity: 0.1;
+    }
+    
+    .abaya-1 {
+      top: 10%;
+      left: 5%;
+      font-size: 120px;
+      color: var(--primary);
+      animation: float 15s infinite ease-in-out;
+    }
+    
+    .abaya-2 {
+      top: 40%;
+      right: 8%;
+      font-size: 90px;
+      color: var(--secondary);
+      animation: float 12s infinite ease-in-out reverse;
+    }
+    
+    .abaya-3 {
+      bottom: 15%;
+      left: 15%;
+      font-size: 80px;
+      color: var(--accent);
+      animation: float 18s infinite ease-in-out;
+    }
+    
+    .abaya-4 {
+      bottom: 25%;
+      right: 20%;
+      font-size: 100px;
+      color: var(--info);
+      animation: float 14s infinite ease-in-out reverse;
+    }
+    
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      
+      25% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+      
+      50% {
+        transform: translateY(0) rotate(0deg);
+      }
+      
+      75% {
+        transform: translateY(20px) rotate(-5deg);
+      }
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .logo i {
+      font-size: 28px;
+    }
+    
+    .logo h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    nav a:hover,
+    nav a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Main Content */
+    main {
+      padding: 30px 0;
+    }
+    
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-card {
+      text-align: center;
+    }
+    
+    .stat-card i {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+    
+    .stat-card h3 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    
+    .stat-card p {
+      color: #777;
+    }
+    
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    
+    .tab-btn {
+      padding: 12px 25px;
+      background: rgba(255, 255, 255, 0.95);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--dark);
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Table Styles */
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(5px);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th,
+    td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tr:hover {
+      background-color: #f8f9fa;
+    }
+    
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    
+    .btn-edit {
+      background: var(--info);
+      color: white;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .close {
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      
+      th,
+      td {
+        padding: 10px 15px;
+      }
+      
+      .floating-abaya {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="background-container">
+    <i class="floating-abaya abaya-1 fas fa-vest"></i>
+    <i class="floating-abaya abaya-2 fas fa-tshirt"></i>
+    <i class="floating-abaya abaya-3 fas fa-mitten"></i>
+    <i class="floating-abaya abaya-4 fas fa-scarf"></i>
+  </div>
+  
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-store"></i>
+          <h1>Toko Abaya</h1>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">Laporan</a></li>
+            <li><a href="#">Pengaturan</a></li>
+            <li><a href="#">Bantuan</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  
+  <main class="container">
+    <section class="dashboard">
+      <div class="card stat-card">
+        <i class="fas fa-boxes"></i>
+        <h3 id="totalProduk">0</h3>
+        <p>Total Produk</p>
+      </div>
+      <div class="card stat-card">
+        <i class="fas fa-shopping-cart"></i>
+        <h3 id="totalPenjualan">0</h3>
+        <p>Penjualan Hari Ini</p>
+      </div>
+      <div class="card stat-card">
+        <i class="fas fa-users"></i>
+        <h3 id="totalPelanggan">0</h3>
+        <p>Total Pelanggan</p>
+      </div>
+      <div class="card stat-card">
+        <i class="fas fa-chart-line"></i>
+        <h3 id="totalPendapatan">Rp 0</h3>
+        <p>Pendapatan Bulan Ini</p>
+      </div>
+    </section>
+    
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="stok">Stok Produk</button>
+      <button class="tab-btn" data-tab="penjualan">Penjualan</button>
+      <button class="tab-btn" data-tab="pelanggan">Pelanggan</button>
+    </div>
+    
+    <section class="tab-content active" id="stok-tab">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>Daftar Produk</h2>
+          <button class="btn btn-primary" id="tambahProdukBtn">
+            <i class="fas fa-plus"></i> Tambah Produk
+          </button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="produkTableBody">
+              <!-- Data produk akan diisi melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+    <section class="tab-content" id="penjualan-tab">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>Daftar Penjualan</h2>
+          <button class="btn btn-primary" id="tambahPenjualanBtn">
+            <i class="fas fa-plus"></i> Tambah Penjualan
+          </button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Penjualan</th>
+                <th>Tanggal</th>
+                <th>Pelanggan</th>
+                <th>Produk</th>
+                <th>Jumlah</th>
+                <th>Total</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="penjualanTableBody">
+              <!-- Data penjualan akan diisi melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+    <section class="tab-content" id="pelanggan-tab">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>Daftar Pelanggan</h2>
+          <button class="btn btn-primary" id="tambahPelangganBtn">
+            <i class="fas fa-plus"></i> Tambah Pelanggan
+          </button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Telepon</th>
+                <th>Alamat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="pelangganTableBody">
+              <!-- Data pelanggan akan diisi melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Modal Tambah Produk -->
+  <div class="modal" id="tambahProdukModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="produkModalTitle">Tambah Produk Baru</h2>
+        <span class="close">&times;</span>
+      </div>
+      <form id="produkForm">
+        <input type="hidden" id="produkId">
+        <div class="form-group">
+          <label for="namaProduk">Nama Produk</label>
+          <input type="text" id="namaProduk" required>
+        </div>
+        <div class="form-group">
+          <label for="kategori">Kategori</label>
+          <select id="kategori" required>
+            <option value="">Pilih Kategori</option>
+            <option value="Abaya">Abaya</option>
+            <option value="Kerudung">Kerudung</option>
+            <option value="Aksesoris">Aksesoris</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="harga">Harga</label>
+          <input type="number" id="harga" required>
+        </div>
+        <div class="form-group">
+          <label for="stok">Stok</label>
+          <input type="number" id="stok" required>
+        </div>
+        <div class="form-group">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Produk</button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Modal Tambah Penjualan -->
+  <div class="modal" id="tambahPenjualanModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="penjualanModalTitle">Tambah Penjualan Baru</h2>
+        <span class="close">&times;</span>
+      </div>
+      <form id="penjualanForm">
+        <input type="hidden" id="penjualanId">
+        <div class="form-group">
+          <label for="pelangganSelect">Pelanggan</label>
+          <select id="pelangganSelect" required>
+            <option value="">Pilih Pelanggan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="produkSelect">Produk</label>
+          <select id="produkSelect" required>
+            <option value="">Pilih Produk</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="jumlahJual">Jumlah</label>
+          <input type="number" id="jumlahJual" required min="1">
+        </div>
+        <div class="form-group">
+          <label for="tanggalJual">Tanggal</label>
+          <input type="date" id="tanggalJual" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Penjualan</button>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Modal Tambah Pelanggan -->
+  <div class="modal" id="tambahPelangganModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="pelangganModalTitle">Tambah Pelanggan Baru</h2>
+        <span class="close">&times;</span>
+      </div>
+      <form id="pelangganForm">
+        <input type="hidden" id="pelangganId">
+        <div class="form-group">
+          <label for="namaPelanggan">Nama Pelanggan</label>
+          <input type="text" id="namaPelanggan" required>
+        </div>
+        <div class="form-group">
+          <label for="emailPelanggan">Email</label>
+          <input type="email" id="emailPelanggan" required>
+        </div>
+        <div class="form-group">
+          <label for="teleponPelanggan">Telepon</label>
+          <input type="tel" id="teleponPelanggan" required>
+        </div>
+        <div class="form-group">
+          <label for="alamatPelanggan">Alamat</label>
+          <textarea id="alamatPelanggan" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Pelanggan</button>
+      </form>
+    </div>
+  </div>
+  
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Toko Abaya - Manajemen UMKM. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <!-- Firebase App (core Firebase SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <!-- Firebase Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  
+  <script>
+    // Konfigurasi Firebase
+    const firebaseConfig = {
+  apiKey: "AIzaSyCfqZD7UZZt-GWmtNhfJyksrv3-8ENRjto",
+  authDomain: "insan-cemerlang-d5574.firebaseapp.com",
+  projectId: "insan-cemerlang-d5574",
+  storageBucket: "insan-cemerlang-d5574.appspot.com",
+  messagingSenderId: "1035937160050",
+  appId: "1:1035937160050:web:6d77d3874c3f78b2811beb",
+  measurementId: "G-EVVQ80Q08C"
+};
+    
+    // Inisialisasi Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    
+    // DOM Elements
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const modalProduk = document.getElementById('tambahProdukModal');
+    const modalPenjualan = document.getElementById('tambahPenjualanModal');
+    const modalPelanggan = document.getElementById('tambahPelangganModal');
+    const tambahProdukBtn = document.getElementById('tambahProdukBtn');
+    const tambahPenjualanBtn = document.getElementById('tambahPenjualanBtn');
+    const tambahPelangganBtn = document.getElementById('tambahPelangganBtn');
+    const closeBtns = document.querySelectorAll('.close');
+    const produkForm = document.getElementById('produkForm');
+    const penjualanForm = document.getElementById('penjualanForm');
+    const pelangganForm = document.getElementById('pelangganForm');
+    
+    // Data sementara (simulasi database)
+    let produkData = [];
+    let penjualanData = [];
+    let pelangganData = [];
+    
+    // Tab Navigation
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        
+        // Update active tab button
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Show corresponding tab content
+        tabContents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tab}-tab`).classList.add('active');
+      });
+    });
+    
+    // Modal Handling
+    tambahProdukBtn.addEventListener('click', () => {
+      document.getElementById('produkModalTitle').textContent = 'Tambah Produk Baru';
+      document.getElementById('produkId').value = '';
+      produkForm.reset();
+      modalProduk.style.display = 'flex';
+    });
+    
+    tambahPenjualanBtn.addEventListener('click', () => {
+      document.getElementById('penjualanModalTitle').textContent = 'Tambah Penjualan Baru';
+      document.getElementById('penjualanId').value = '';
+      penjualanForm.reset();
+      
+      // Isi dropdown pelanggan dan produk
+      isiDropdownPelanggan();
+      isiDropdownProduk();
+      
+      modalPenjualan.style.display = 'flex';
+    });
+    
+    tambahPelangganBtn.addEventListener('click', () => {
+      document.getElementById('pelangganModalTitle').textContent = 'Tambah Pelanggan Baru';
+      document.getElementById('pelangganId').value = '';
+      pelangganForm.reset();
+      modalPelanggan.style.display = 'flex';
+    });
+    
+    closeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalProduk.style.display = 'none';
+        modalPenjualan.style.display = 'none';
+        modalPelanggan.style.display = 'none';
+      });
+    });
+    
+    window.addEventListener('click', (e) => {
+      if (e.target === modalProduk) {
+        modalProduk.style.display = 'none';
+      }
+      if (e.target === modalPenjualan) {
+        modalPenjualan.style.display = 'none';
+      }
+      if (e.target === modalPelanggan) {
+        modalPelanggan.style.display = 'none';
+      }
+    });
+    
+    // Form Submission
+    produkForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('produkId').value;
+      const namaProduk = document.getElementById('namaProduk').value;
+      const kategori = document.getElementById('kategori').value;
+      const harga = document.getElementById('harga').value;
+      const stok = document.getElementById('stok').value;
+      const deskripsi = document.getElementById('deskripsi').value;
+      
+      if (id) {
+        // Edit produk
+        db.collection('produk').doc(id).update({
+            nama: namaProduk,
+            kategori: kategori,
+            harga: parseInt(harga),
+            stok: parseInt(stok),
+            deskripsi: deskripsi
+          })
+          .then(() => {
+            alert('Produk berhasil diupdate!');
+            modalProduk.style.display = 'none';
+            ambilDataProduk();
+          })
+          .catch((error) => {
+            console.error("Error updating produk: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      } else {
+        // Tambah produk baru
+        db.collection('produk').add({
+            nama: namaProduk,
+            kategori: kategori,
+            harga: parseInt(harga),
+            stok: parseInt(stok),
+            deskripsi: deskripsi,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+          .then((docRef) => {
+            alert('Produk berhasil ditambahkan!');
+            modalProduk.style.display = 'none';
+            produkForm.reset();
+            ambilDataProduk();
+          })
+          .catch((error) => {
+            console.error("Error adding produk: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      }
+    });
+    
+    penjualanForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('penjualanId').value;
+      const pelangganId = document.getElementById('pelangganSelect').value;
+      const produkId = document.getElementById('produkSelect').value;
+      const jumlah = document.getElementById('jumlahJual').value;
+      const tanggal = document.getElementById('tanggalJual').value;
+      
+      // Dapatkan info produk untuk menghitung total
+      const produk = produkData.find(p => p.id === produkId);
+      const total = produk ? produk.harga * jumlah : 0;
+      
+      // Dapatkan info pelanggan
+      const pelanggan = pelangganData.find(p => p.id === pelangganId);
+      
+      if (id) {
+        // Edit penjualan
+        db.collection('penjualan').doc(id).update({
+            pelangganId: pelangganId,
+            pelangganNama: pelanggan ? pelanggan.nama : '',
+            produkId: produkId,
+            produkNama: produk ? produk.nama : '',
+            jumlah: parseInt(jumlah),
+            total: total,
+            tanggal: tanggal
+          })
+          .then(() => {
+            alert('Penjualan berhasil diupdate!');
+            modalPenjualan.style.display = 'none';
+            ambilDataPenjualan();
+          })
+          .catch((error) => {
+            console.error("Error updating penjualan: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      } else {
+        // Tambah penjualan baru
+        db.collection('penjualan').add({
+            pelangganId: pelangganId,
+            pelangganNama: pelanggan ? pelanggan.nama : '',
+            produkId: produkId,
+            produkNama: produk ? produk.nama : '',
+            jumlah: parseInt(jumlah),
+            total: total,
+            tanggal: tanggal,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+          .then((docRef) => {
+            // Kurangi stok produk
+            if (produk) {
+              db.collection('produk').doc(produkId).update({
+                stok: produk.stok - parseInt(jumlah)
+              });
+            }
+            
+            alert('Penjualan berhasil ditambahkan!');
+            modalPenjualan.style.display = 'none';
+            penjualanForm.reset();
+            ambilDataPenjualan();
+            ambilDataProduk();
+          })
+          .catch((error) => {
+            console.error("Error adding penjualan: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      }
+    });
+    
+    pelangganForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('pelangganId').value;
+      const nama = document.getElementById('namaPelanggan').value;
+      const email = document.getElementById('emailPelanggan').value;
+      const telepon = document.getElementById('teleponPelanggan').value;
+      const alamat = document.getElementById('alamatPelanggan').value;
+      
+      if (id) {
+        // Edit pelanggan
+        db.collection('pelanggan').doc(id).update({
+            nama: nama,
+            email: email,
+            telepon: telepon,
+            alamat: alamat
+          })
+          .then(() => {
+            alert('Pelanggan berhasil diupdate!');
+            modalPelanggan.style.display = 'none';
+            ambilDataPelanggan();
+          })
+          .catch((error) => {
+            console.error("Error updating pelanggan: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      } else {
+        // Tambah pelanggan baru
+        db.collection('pelanggan').add({
+            nama: nama,
+            email: email,
+            telepon: telepon,
+            alamat: alamat,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+          .then((docRef) => {
+            alert('Pelanggan berhasil ditambahkan!');
+            modalPelanggan.style.display = 'none';
+            pelangganForm.reset();
+            ambilDataPelanggan();
+          })
+          .catch((error) => {
+            console.error("Error adding pelanggan: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      }
+    });
+    
+    // Fungsi untuk mengambil data produk dari Firebase
+    function ambilDataProduk() {
+      db.collection('produk').orderBy('createdAt', 'desc').get()
+        .then((querySnapshot) => {
+          produkData = [];
+          const tableBody = document.getElementById('produkTableBody');
+          tableBody.innerHTML = '';
+          
+          querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const produk = {
+              id: doc.id,
+              ...data
+            };
+            produkData.push(produk);
+            
+            const row = `
+                        <tr>
+                            <td>${data.nama}</td>
+                            <td>${data.kategori}</td>
+                            <td>Rp ${data.harga ? data.harga.toLocaleString('id-ID') : '0'}</td>
+                            <td>${data.stok}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-edit" onclick="editProduk('${doc.id}')"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger" onclick="hapusProduk('${doc.id}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+            tableBody.innerHTML += row;
+          });
+          
+          // Update statistik
+          document.getElementById('totalProduk').textContent = querySnapshot.size;
+        })
+        .catch((error) => {
+          console.error("Error mengambil data produk: ", error);
+        });
+    }
+    
+    // Fungsi untuk mengambil data penjualan dari Firebase
+    function ambilDataPenjualan() {
+      db.collection('penjualan').orderBy('createdAt', 'desc').get()
+        .then((querySnapshot) => {
+          penjualanData = [];
+          const tableBody = document.getElementById('penjualanTableBody');
+          tableBody.innerHTML = '';
+          
+          let totalHariIni = 0;
+          const today = new Date().toISOString().split('T')[0];
+          
+          querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const penjualan = {
+              id: doc.id,
+              ...data
+            };
+            penjualanData.push(penjualan);
+            
+            // Hitung penjualan hari ini
+            if (data.tanggal === today) {
+              totalHariIni++;
+            }
+            
+            const row = `
+                        <tr>
+                            <td>PJ-${doc.id.substring(0, 5)}</td>
+                            <td>${data.tanggal}</td>
+                            <td>${data.pelangganNama}</td>
+                            <td>${data.produkNama}</td>
+                            <td>${data.jumlah}</td>
+                            <td>Rp ${data.total ? data.total.toLocaleString('id-ID') : '0'}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-edit" onclick="editPenjualan('${doc.id}')"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger" onclick="hapusPenjualan('${doc.id}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+            tableBody.innerHTML += row;
+          });
+          
+          // Update statistik
+          document.getElementById('totalPenjualan').textContent = totalHariIni;
+        })
+        .catch((error) => {
+          console.error("Error mengambil data penjualan: ", error);
+        });
+    }
+    
+    // Fungsi untuk mengambil data pelanggan dari Firebase
+    function ambilDataPelanggan() {
+      db.collection('pelanggan').orderBy('createdAt', 'desc').get()
+        .then((querySnapshot) => {
+          pelangganData = [];
+          const tableBody = document.getElementById('pelangganTableBody');
+          tableBody.innerHTML = '';
+          
+          querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const pelanggan = {
+              id: doc.id,
+              ...data
+            };
+            pelangganData.push(pelanggan);
+            
+            const row = `
+                        <tr>
+                            <td>${data.nama}</td>
+                            <td>${data.email}</td>
+                            <td>${data.telepon}</td>
+                            <td>${data.alamat}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-edit" onclick="editPelanggan('${doc.id}')"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-danger" onclick="hapusPelanggan('${doc.id}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+            tableBody.innerHTML += row;
+          });
+          
+          // Update statistik
+          document.getElementById('totalPelanggan').textContent = querySnapshot.size;
+        })
+        .catch((error) => {
+          console.error("Error mengambil data pelanggan: ", error);
+        });
+    }
+    
+    // Fungsi untuk mengisi dropdown pelanggan
+    function isiDropdownPelanggan() {
+      const dropdown = document.getElementById('pelangganSelect');
+      dropdown.innerHTML = '<option value="">Pilih Pelanggan</option>';
+      
+      pelangganData.forEach(pelanggan => {
+        dropdown.innerHTML += `<option value="${pelanggan.id}">${pelanggan.nama}</option>`;
+      });
+    }
+    
+    // Fungsi untuk mengisi dropdown produk
+    function isiDropdownProduk() {
+      const dropdown = document.getElementById('produkSelect');
+      dropdown.innerHTML = '<option value="">Pilih Produk</option>';
+      
+      produkData.forEach(produk => {
+        if (produk.stok > 0) {
+          dropdown.innerHTML += `<option value="${produk.id}">${produk.nama} (Stok: ${produk.stok})</option>`;
+        }
+      });
+    }
+    
+    // Fungsi untuk mengedit produk
+    function editProduk(id) {
+      const produk = produkData.find(p => p.id === id);
+      if (produk) {
+        document.getElementById('produkModalTitle').textContent = 'Edit Produk';
+        document.getElementById('produkId').value = produk.id;
+        document.getElementById('namaProduk').value = produk.nama;
+        document.getElementById('kategori').value = produk.kategori;
+        document.getElementById('harga').value = produk.harga;
+        document.getElementById('stok').value = produk.stok;
+        document.getElementById('deskripsi').value = produk.deskripsi || '';
+        
+        modalProduk.style.display = 'flex';
+      }
+    }
+    
+    // Fungsi untuk mengedit penjualan
+    function editPenjualan(id) {
+      const penjualan = penjualanData.find(p => p.id === id);
+      if (penjualan) {
+        document.getElementById('penjualanModalTitle').textContent = 'Edit Penjualan';
+        document.getElementById('penjualanId').value = penjualan.id;
+        
+        // Isi dropdown pelanggan dan produk
+        isiDropdownPelanggan();
+        isiDropdownProduk();
+        
+        // Set nilai form
+        setTimeout(() => {
+          document.getElementById('pelangganSelect').value = penjualan.pelangganId;
+          document.getElementById('produkSelect').value = penjualan.produkId;
+          document.getElementById('jumlahJual').value = penjualan.jumlah;
+          document.getElementById('tanggalJual').value = penjualan.tanggal;
+        }, 100);
+        
+        modalPenjualan.style.display = 'flex';
+      }
+    }
+    
+    // Fungsi untuk mengedit pelanggan
+    function editPelanggan(id) {
+      const pelanggan = pelangganData.find(p => p.id === id);
+      if (pelanggan) {
+        document.getElementById('pelangganModalTitle').textContent = 'Edit Pelanggan';
+        document.getElementById('pelangganId').value = pelanggan.id;
+        document.getElementById('namaPelanggan').value = pelanggan.nama;
+        document.getElementById('emailPelanggan').value = pelanggan.email;
+        document.getElementById('teleponPelanggan').value = pelanggan.telepon;
+        document.getElementById('alamatPelanggan').value = pelanggan.alamat;
+        
+        modalPelanggan.style.display = 'flex';
+      }
+    }
+    
+    // Fungsi untuk menghapus produk
+    function hapusProduk(id) {
+      if (confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+        db.collection('produk').doc(id).delete()
+          .then(() => {
+            alert('Produk berhasil dihapus!');
+            ambilDataProduk();
+          })
+          .catch((error) => {
+            console.error("Error menghapus produk: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      }
+    }
+    
+    // Fungsi untuk menghapus penjualan
+    function hapusPenjualan(id) {
+      if (confirm('Apakah Anda yakin ingin menghapus penjualan ini?')) {
+        db.collection('penjualan').doc(id).delete()
+          .then(() => {
+            alert('Penjualan berhasil dihapus!');
+            ambilDataPenjualan();
+          })
+          .catch((error) => {
+            console.error("Error menghapus penjualan: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      }
+    }
+    
+    // Fungsi untuk menghapus pelanggan
+    function hapusPelanggan(id) {
+      if (confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')) {
+        db.collection('pelanggan').doc(id).delete()
+          .then(() => {
+            alert('Pelanggan berhasil dihapus!');
+            ambilDataPelanggan();
+          })
+          .catch((error) => {
+            console.error("Error menghapus pelanggan: ", error);
+            alert('Terjadi kesalahan. Silakan coba lagi.');
+          });
+      }
+    }
+    
+    // Panggil fungsi untuk mengambil data saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      ambilDataProduk();
+      ambilDataPenjualan();
+      ambilDataPelanggan();
+      
+      // Set tanggal hari ini untuk form penjualan
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('tanggalJual').value = today;
+    });
+  </script>
+</body>
+
+</html>
